@@ -1,0 +1,55 @@
+// Chiave giornaliera
+const todayKey = new Date().toISOString().slice(0, 10);
+
+// Attività fisse
+const defaultTodos = [
+  { text: "Dormire 6/8 ore", done: false },
+  { text: "Controllare e-mail", done: false },
+  { text: "Controllare calendario", done: false },
+  { text: "Controllare to do list", done: false },
+  { text: "Mangiare sano", done: false },
+  { text: "Preparare o pensare cibo giorno dopo", done: false },
+  { text: "Lavare i denti", done: false },
+  { text: "Allenamento (30 minuti)", done: false },
+  { text: "Studio 4 ore", done: false },
+  { text: "Leggere (5/10 pagine)", done: false },
+  { text: "No p.", done: false }
+];
+
+// Carica dati del giorno
+let todos = JSON.parse(localStorage.getItem(todayKey)) || defaultTodos;
+
+// Salva
+function saveTodos() {
+  localStorage.setItem(todayKey, JSON.stringify(todos));
+}
+
+// Render lista
+function renderTodos() {
+  const list = document.getElementById("todo-list");
+  list.innerHTML = "";
+
+  todos.forEach((todo, index) => {
+    const li = document.createElement("li");
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = todo.done;
+
+    const span = document.createElement("span");
+    span.textContent = todo.text;
+    if (todo.done) span.classList.add("done");
+
+    checkbox.addEventListener("change", () => {
+      todos[index].done = checkbox.checked;
+      span.classList.toggle("done");
+      saveTodos();
+    });
+
+    li.appendChild(checkbox);
+    li.appendChild(span);
+    list.appendChild(li);
+  });
+}
+
+renderTodos();
